@@ -2,20 +2,36 @@ require 'rubygems'
 require 'nokogiri'  
 require 'open-uri'
 
-page = Nokogiri::HTML(URI.open("https://coinmarketcap.com/"))
+page = Nokogiri::HTML(URI.open("https://coinmarketcap.com/all/views/all/"))
 
 
-all_crypto_name = page.xpath('//*[@id="__next"]/div[2]/div[2]/div/div[1]/div/div[2]/div[3]/div/table/tbody/tr[1]/td[2]/div/a[1]')
-puts all_crypto_name
-
-all_crypto_price = page.xpath()
-
-
-
-cryptos = []
-cryptos.each do |all_crypto_name, all_crypto_price| 
-  crypto_name = all_crypto_name.text.strip # Enlève les espaces inutiles
-  crypto_price = all_crypto_price.text.strip # Enlève les espaces inutiles
-  cryptos << { crypto_name =>  crypto_price }
+def make_nice_list(keys, values)
+    finalhash = []
+    keys.count.times do |i|
+        finalhash.push({keys[i-1]=>values[i-1]})
+    end
+    return finalhash
 end
-puts cryptos
+
+def nokogise(site, element_xpath)
+    page = Nokogiri::HTML(URI.open(site))
+    cryptoprices = page.xpath(element_xpath)
+    return cryptoprices
+end
+
+def perform
+    pagelink = 'https://coinmarketcap.com/all/views/all/'
+    puts "voici une liste des cryptos les plus populaires et leur prix"
+
+    #get crypto names. to text
+    cryptonames = nokogise(pagelink,'//a[@class="cmc-table__column-name--name cmc-link"]').map{|x| x.text}
+
+    #get prices. to text
+    cryptoprices = nokogise(pagelink,'//div[@class="sc-142c02c-0 lmjbLF"]').map{|x| x.text[1...-1].tr(",","")}
+
+    #create array with hashes
+    final_board = make_nice_list(cryptonames,cryptoprices)
+    puts final_board
+end
+
+perform
