@@ -7,7 +7,7 @@ page = Nokogiri::HTML(URI.open('https://coinmarketcap.com/all/views/all/'))
 
 all_crypto_name = page.xpath('//table//tbody//tr//td[contains(@class, "name")]/a/text()')
 
-all_crypto_price = page.xpath('//table/tbody/tr/td[contains(@class, "price")]/div/span/text()')
+all_crypto_price = page.xpath('//table/tbody/tr/td[contains(@class, "price")]/div/span/text()').map{|x| x.text[1...-1].tr(",","")}
 
 cryptos = []
 

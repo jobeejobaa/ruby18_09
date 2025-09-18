@@ -7,4 +7,3 @@ The first one scraps 'https://coinmarketcap.com/all/views/all/' and returns the 
 ## Mairie_Christmas.rb
 The second one scans a townhalls list and goes on their specific page to retrieve their emails.
 Then all is combined in a hash array.
-You can search a custom link to retrieve town hall emails from specific regions.
